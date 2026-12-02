@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176149">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Markdown 随身读</title>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div class="brand">
+        <img src="./icon-192.png" alt="" width="42" height="42">
+        <h1>Markdown 随身读</h1>
+      </div>
+      <nav id="reader-head" class="reader-head" aria-label="应用操作" hidden>
+        <button type="button" id="show-settings" class="quiet">设置</button>
+        <button type="button" id="lock" class="secondary">锁定</button>
+      </nav>
+    </header>
+    <div class="notice" id="status" role="status">正在读取设备状态…</div>
+    <noscript><p>请启用 JavaScript，以便在本机完成验签和解密。</p></noscript>
+
+    <section id="access" class="panel" hidden>
+      <h2 id="access-heading">创建设备</h2>
+      <p id="access-description" class="muted">用独立口令保护这台手机的解密密钥和读取令牌。</p>
+      <form id="access-form">
+        <label for="passphrase">设备口令</label>
+        <input id="passphrase" type="password" maxlength="256" required>
+        <div id="repeat-wrap">
+          <label for="repeat">再输入一次</label>
+          <input id="repeat" type="password" maxlength="256" autocomplete="new-password">
+        </div>
+        <div class="action-row">
+          <button id="access-submit" type="submit" class="primary">创建设备</button>
+          <button id="reset" type="button" class="quiet danger" hidden>清除设备配置</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="setup" class="panel" hidden>
+      <h2>设备配对</h2>
+      <label for="phone-code">手机配对码</label>
+      <div class="field-actions">
+        <textarea id="phone-code" readonly rows="2" spellcheck="false"></textarea>
+        <button id="copy-phone" type="button" class="secondary">复制</button>
+      </div>
+      <p id="phone-fingerprint" class="fingerprint"></p>
+      <p class="muted">在电脑发布器中填入手机配对码和指纹。电脑上传后，在此完成验签配置。</p>
+      <form id="reader-settings">
+        <label for="repo">GitHub 私有数据仓库</label>
+        <input id="repo" required maxlength="140" placeholder="example-user/private-markdown-notes" spellcheck="false" autocapitalize="none" autocomplete="off">
+        <label for="reader-token">手机读取令牌</label>
+        <input id="reader-token" type="password" maxlength="320" placeholder="Fine-grained token · Contents 只读" autocomplete="off">
+        <label for="signer">电脑验签码</label>
+        <textarea id="signer" required maxlength="1600" rows="2" spellcheck="false" autocapitalize="none" autocomplete="off"></textarea>
+        <label for="signer-fingerprint">电脑屏幕上的指纹</label>
+        <input id="signer-fingerprint" maxlength="24" placeholder="首次配对或更换电脑时填写" spellcheck="false" autocapitalize="characters" autocomplete="off">
+        <div class="action-row">
+          <button type="submit" class="primary">保存并同步</button>
+          <button id="close-settings" type="button" class="quiet">返回笔记</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="library" class="panel reader-section" aria-label="笔记列表" hidden>
+      <div class="reader-toolbar">
+        <input id="search" type="search" placeholder="搜索标题或正文" aria-label="搜索标题或正文" maxlength="160" autocomplete="off">
+        <button id="sync" type="button" class="primary">同步</button>
+      </div>
+      <p id="note-count" class="muted" aria-live="polite"></p>
+      <ul id="notes" class="note-list"></ul>
+    </section>
+    <section id="detail" class="panel detail" hidden>
+      <button id="back" type="button" class="quiet">← 返回笔记</button>
+      <h2 id="note-title" tabindex="-1"></h2>
+      <p id="note-path" class="muted"></p>
+      <article id="note-body"></article>
+    </section>
+  </main>
+</body>
+</html>

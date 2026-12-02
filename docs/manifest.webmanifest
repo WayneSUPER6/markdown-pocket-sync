@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Markdown 随身读",
+  "short_name": "随身读",
+  "description": "阅读自己的电脑 Markdown 笔记",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f5f1",
+  "theme_color": "#176149",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

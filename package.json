@@ -1,0 +1,10 @@
+{
+  "name": "markdown-pocket-sync",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Read your Windows Markdown folder on a phone",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node tests/smoke.mjs" },
+  "license": "MIT"
+}

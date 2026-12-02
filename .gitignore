@@ -1,0 +1,11 @@
+runtime/
+dist/
+node_modules/
+*.zip
+*.dpapi
+*.key
+*.pem
+.env
+.env.*
+markdown-pocket.bundle.json
+.test-run-*

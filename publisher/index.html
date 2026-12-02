@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>电脑发布器 · Markdown 随身读</title>
+  <link rel="icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/desktop.mjs"></script>
+</head>
+<body>
+  <main class="shell desktop">
+    <header class="masthead">
+      <div class="brand">
+        <img src="/icon-192.png" alt="" width="42" height="42">
+        <div><p class="brand-caption">Markdown 随身读</p><h1>电脑发布器</h1></div>
+      </div>
+    </header>
+    <div class="notice" id="status" role="status">正在连接发布器…</div>
+    <div class="desktop-grid">
+      <section class="panel" aria-labelledby="config-title">
+        <h2 id="config-title">同步设置</h2>
+        <form id="settings">
+          <label for="root">笔记文件夹</label>
+          <div class="field-actions">
+            <input id="root" required maxlength="2048" placeholder="填写本地文件夹完整路径" autocomplete="off">
+            <button type="button" id="pick" class="secondary">选择文件夹</button>
+          </div>
+          <div class="action-row">
+            <button type="button" id="preview" class="quiet">预览扫描</button>
+            <p id="preview-count" class="muted" aria-live="polite">包含子文件夹中的 .md 文件</p>
+          </div>
+          <ul id="preview-list" class="samples" hidden></ul>
+
+          <label for="repo">GitHub 私有数据仓库</label>
+          <input id="repo" required maxlength="140" placeholder="example-user/private-markdown-notes" spellcheck="false" autocomplete="off">
+          <label for="writer-token">电脑写入令牌</label>
+          <input id="writer-token" type="password" maxlength="320" placeholder="Fine-grained token · Contents 读写" autocomplete="off">
+
+          <label for="recipient">手机配对码</label>
+          <textarea id="recipient" required rows="2" maxlength="1600" placeholder="在手机阅读器生成并复制" spellcheck="false" autocomplete="off"></textarea>
+          <label for="fingerprint">手机屏幕上的指纹</label>
+          <input id="fingerprint" maxlength="24" placeholder="首次配对或更换手机时填写" spellcheck="false" autocomplete="off">
+          <label class="check"><input type="checkbox" id="confirmed" required> 我确认同步此文件夹及其子文件夹中的 Markdown</label>
+          <button type="submit" class="primary">保存配对</button>
+        </form>
+      </section>
+
+      <section class="panel publisher-panel" aria-labelledby="publish-title">
+        <h2 id="publish-title">发布到手机</h2>
+        <div id="unpaired" class="empty-card">保存配对后，可以复制电脑验签码并同步笔记。</div>
+        <div id="paired" hidden>
+          <label for="signer-code">电脑验签码</label>
+          <div class="field-actions">
+            <textarea id="signer-code" rows="2" readonly spellcheck="false"></textarea>
+            <button type="button" id="copy" class="secondary">复制</button>
+          </div>
+          <p class="fingerprint" id="signer-fingerprint"></p>
+          <p class="muted">将验签码复制到手机，再核对电脑屏幕上的指纹。</p>
+          <div class="publish-info" id="last-published">等待首次同步</div>
+          <button type="button" id="sync" class="primary">立即同步</button>
+          <label class="check"><input type="checkbox" id="auto" disabled> 运行时每 60 秒检查文件变化</label>
+          <p class="muted">保持发布器窗口运行即可自动检查。</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
